@@ -45,7 +45,9 @@ The institutional deployment currently manages thousands of bibliographic record
 
 **Note:** The public catalog interface (OPAC) is being separated into an independent project.
 
-A dedicated repository, **BurauenBiblio OPAC**, is planned and will include public catalog searching, DOI resolution, and Project Gutenberg ebook discovery.
+A dedicated repository, **BurauenBiblio OPAC**, is planned and will include public catalog searching.
+
+- [Burauenbiblio OPAC](https://drjaypcabrera.burauen.cc)
 
 *Coming soon.*
 
