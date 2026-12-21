@@ -35,8 +35,8 @@ define("OBIB_DATABASE", ""); // added global constant OBIB_DATABASE not defined 
  *  Misc. system constants
  ****************************************************************************
  */
-define("OBIB_CODE_VERSION","4.8.8"); // added global constant BurauenBiblio verion --F.Tumulak 2/7/2026
-define("OBIB_VARIANT","BurauenBiblio"); 
+define("OBIB_CODE_VERSION","4.4.8"); // added global constant BurauenBiblio verion --F.Tumulak
+define("OBIB_VARIANT","BurauenBiblio"); // added global constant BurauenBiblio verion --F.Tumulak 1/24/2026
 define("OBIB_LATEST_DB_VERSION","1.0b");
 
 define("OBIB_DEFAULT_STATUS","in");
@@ -53,7 +53,38 @@ define("OBIB_DEMO_FLG",false);
 define("OBIB_HIGHLIGHT_I18N_FLG",false);
 define("OBIB_SEARCH_MAXPAGES",10);
 
-define("OBIB_UPLOAD_DIR", "../photos/");
+/****************************************************************************
+ * Photo / cover-image upload directory.
+ *
+ * OBIB_UPLOAD_DIR is the filesystem path where cover images are stored.
+ * It can be overridden with the OBIB_UPLOAD_DIR environment variable so the
+ * directory can live outside the web root.
+ *
+ * OBIB_UPLOAD_URL is the web-accessible URL prefix used to build <img src>
+ * attributes. It defaults to OBIB_UPLOAD_DIR; override it with the
+ * OBIB_UPLOAD_URL environment variable when the upload dir is not directly
+ * reachable from the browser (e.g. served through a proxy script).
+ ****************************************************************************
+ */
+// For linux environment, set the correct path as assigned by the docker --env-file
+$obibUploadDir = getenv('OBIB_UPLOAD_DIR');
+
+// Ensure env variables are loaded!
+
+if (substr($obibUploadDir, -1) !== '/' && substr($obibUploadDir, -1) !== '\\') {
+    $obibUploadDir .= '/';
+}
+define("OBIB_UPLOAD_DIR", $obibUploadDir);
+
+$obibUploadUrl = getenv('OBIB_UPLOAD_URL');
+if ($obibUploadUrl === false || trim($obibUploadUrl) === '') {
+    $obibUploadUrl = $obibUploadDir;
+}
+if (substr($obibUploadUrl, -1) !== '/') {
+    $obibUploadUrl .= '/';
+}
+define("OBIB_UPLOAD_URL", $obibUploadUrl);
+unset($obibUploadDir, $obibUploadUrl);
 
 define("OBIB_MASTER_CALENDAR",1);
 
