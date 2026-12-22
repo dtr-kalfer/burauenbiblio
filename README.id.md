@@ -31,6 +31,8 @@ Lihat [CHANGELOG.md](CHANGELOG.md) untuk riwayat pengembangan dan informasi pemb
 
 BurauenBiblio saat ini digunakan secara aktif di **Burauen Community College (BCC)** untuk mendukung kegiatan katalogisasi perpustakaan, sirkulasi, pengelolaan koleksi, dan operasional internal perpustakaan.
 
+![BurauenBiblio Work In Progress](./readme_assets/burauenbiblio_in_progress02.webp)
+
 > **Penting – Versi Sebelumnya:** Versi-versi terdahulu tetap tersedia hanya untuk keperluan referensi historis dan pengembangan, serta tidak direkomendasikan untuk instalasi baru. Silakan unduh dan gunakan **rilis terbaru v5.0**.
 
 Implementasi sistem di institusi tersebut saat ini mengelola ribuan rekaman bibliografi dan eksemplar buku fisik.
