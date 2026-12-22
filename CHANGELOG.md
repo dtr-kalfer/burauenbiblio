@@ -6,21 +6,59 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
 Guide:
+- version 5.x.x security update / OPAC Separated
 - version 4.x.x PHP 8.3.xx supported
 - version 3.x.x above PHP 8.0.xx supported
 - version 2.x.x below PHP 7.4.26 supported
 - Date format: YYYY-MM-DD
 
-(sticky)
-- Major Update / Refactor Burauenbiblio to work with latest PHP 8.3.37
-- Supports PHP 8.3.37 (CVE-2026-129496 Timezone cache use-after-free can lead to remote code execution, CVE-2026-129291 PHP-FPM epoll use-after-free can lead to local privilege escalation.
-	More details here [Version 8.3.37](https://www.php.net/ChangeLog-8.php#PHP_8_3)
-- PHP 8.3.36 was released to counter against:
-	CVE-2026-109618: unauthenticated remote code execution
-	CVE-2026-109619: Trigger a use-after-free to disclose worker memory or execute code
-	More details here [php2shell](https://www.php2shell.com/)
+## [v5.0.8] 2026-12-22
 
-## [unreleased] yyyy-mm-dd
+**Note:** The public catalog interface (OPAC) is being separated into an independent project.
+
+## Security and Application Improvements
+
+Security and maintainability are ongoing priorities in the modernization of BurauenBiblio.
+
+Recent development work includes improvements to application-level security and the handling of sensitive configuration and user data.
+
+### Database Security
+
+- Improved SQL query handling and SQL injection mitigation.
+- Greater use of parameterized database operations.
+- Improved handling of database inputs and application requests.
+
+### Authentication and Password Handling
+
+- Improved password hashing and authentication-related handling.
+- Continued attention to secure credential management and application access.
+
+### Environment-Based Configuration
+
+- Support for environment variables to separate application configuration from source code.
+- Reduced reliance on hardcoded operational settings.
+- Improved separation of development and production configurations.
+
+### Centralized Photo Storage
+
+Photo storage paths are centralized through the `OBIB_UPLOAD_DIR` global configuration constant.
+
+This provides a consistent location for uploaded bibliographic images and allows the storage directory to be configured independently of application code.
+
+### Photo Cache Management and Response Handling
+
+Improvements to the bibliographic photo workflow include:
+
+- Timestamp-based cache-busting filenames using the original filename and Unix timestamp.
+- Improved thumbnail response handling after adding or updating photos.
+- Better consistency between updated image files and their corresponding thumbnail references.
+- Backward compatibility considerations for existing photo records.
+
+An earlier issue involving the photo upload and update workflow was also corrected.
+
+In `catalog/catalogServer.php`, the `addNewPhoto` and `updatePhoto` operations previously emitted an additional JSON response from a deletion operation before returning the actual image data. This resulted in malformed JSON responses and inconsistent frontend behavior.
+
+The response handling was corrected to return the expected image data in a valid JSON response.
 
 ### Improved language support and translate keys (trans.php, marc.php)
 
