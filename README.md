@@ -125,6 +125,7 @@ Additional documentation:
 
 - [How to add SRU providers](How%20to%20add%20SRU%20providers.md)
 - [Installing YAZ in BurauenBiblio](how%20to%20install%20yaz%20into%20burauenbiblio%20container.md)
+- [BurauenBiblio on XERJ Corpus Hub](https://hub.xerj.org/corpus/dtr-kalfer--burauenbiblio)
 
 ### 6. Administrative Utilities
 

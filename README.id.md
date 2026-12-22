@@ -125,6 +125,7 @@ Dokumentasi tambahan:
 
 - [Cara Menambahkan Penyedia SRU](How%20to%20add%20SRU%20providers.md)
 - [Instalasi YAZ di BurauenBiblio](how%20to%20install%20yaz%20into%20burauenbiblio%20container.md)
+- [BurauenBiblio on XERJ Corpus Hub](https://hub.xerj.org/corpus/dtr-kalfer--burauenbiblio)
 
 ### 6. Utilitas Administratif
 
