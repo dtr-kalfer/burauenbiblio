@@ -10,6 +10,8 @@
 
 **BurauenBiblio** merupakan pengembangan turunan dari sistem manajemen perpustakaan **OpenBiblio** yang asli, dimodernisasi agar kompatibel dengan lingkungan PHP 8.3 serta disesuaikan dengan kebutuhan operasional perpustakaan kecil dan institusi pendidikan.
 
+> **Penting – Versi Sebelumnya:** Versi-versi terdahulu tetap tersedia hanya untuk keperluan referensi historis dan pengembangan, serta tidak direkomendasikan untuk instalasi baru. Silakan unduh dan gunakan **rilis terbaru v5.0**.
+
 Proyek ini berfokus pada peningkatan kemudahan pemeliharaan, keamanan, kompatibilitas, dan fungsionalitas dari basis kode OpenBiblio dengan tetap mempertahankan arsitekturnya yang ringan.
 
 Nama proyek ini diambil untuk menghormati Burauen, Leyte, Filipina. BurauenBiblio dikelola sebagai inisiatif perangkat lunak sumber terbuka yang independen.

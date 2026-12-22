@@ -29,6 +29,8 @@ See [CHANGELOG.md](CHANGELOG.md) for development history and release updates.
 
 BurauenBiblio is actively used at **Burauen Community College (BCC)** to support library cataloging, circulation, collection management, and internal library operations.
 
+> **Important – Previous Releases:** Earlier releases are retained for historical and development reference only and are not recommended for new installations. Please download and use the latest **v5.0 release** instead.
+
 The institutional deployment currently manages thousands of bibliographic records and physical book volumes.
 
 - [LibraryTechnology.org – Burauen Community College Library](https://librarytechnology.org/library/211849)
