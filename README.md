@@ -103,6 +103,8 @@ Selected reports support CSV and JSON exports for additional analysis and integr
 - Holdings summaries based on copyright year.
 - Full collection dataset exports in CSV and JSON formats.
 
+> DDC category descriptions are adapted from [Wikipedia](https://en.wikipedia.org/wiki/List_of_Dewey_Decimal_classes) under the [CC BY-SA 4.0 License](https://creativecommons.org/licenses/by-sa/4.0/)
+
 These tools support collection assessment, acquisition planning, and institutional reporting.
 
 ### 5. Metadata Interoperability

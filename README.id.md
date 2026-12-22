@@ -105,6 +105,8 @@ Laporan tertentu mendukung ekspor dalam format CSV dan JSON untuk keperluan anal
 
 Perangkat ini mendukung evaluasi koleksi, perencanaan pengadaan, dan pelaporan institusional.
 
+> DDC category descriptions are adapted from [Wikipedia](https://en.wikipedia.org/wiki/List_of_Dewey_Decimal_classes) under the [CC BY-SA 4.0 License](https://creativecommons.org/licenses/by-sa/4.0/)
+
 ### 5. Interoperabilitas Metadata
 
 BurauenBiblio mendukung pengambilan metadata bibliografi eksternal melalui:
