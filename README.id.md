@@ -111,6 +111,8 @@ Perangkat ini mendukung evaluasi koleksi, perencanaan pengadaan, dan pelaporan i
 
 ### 5. Interoperabilitas Metadata
 
+![BurauenBiblio Metadata Retrieval Setup](./readme_assets/online_metadata_retrieval.webp)
+
 BurauenBiblio mendukung pengambilan metadata bibliografi eksternal melalui:
 
 - **SRU (Search/Retrieve via URL)** menggunakan MARCXML.

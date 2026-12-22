@@ -111,6 +111,8 @@ These tools support collection assessment, acquisition planning, and institution
 
 ### 5. Metadata Interoperability
 
+![BurauenBiblio Metadata Retrieval Setup](./readme_assets/online_metadata_retrieval.webp)
+
 BurauenBiblio supports external bibliographic metadata retrieval through:
 
 - **SRU (Search/Retrieve via URL)** using MARCXML.
