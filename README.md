@@ -10,6 +10,8 @@
 
 **BurauenBiblio** is a derivative work of the original **OpenBiblio** library management system, modernized for PHP 8.3 environments and adapted to the operational needs of small libraries and educational institutions.
 
+![BurauenBiblio system](./readme_assets/revised_burauenbiblio.webp)
+
 The project focuses on improving the maintainability, security, compatibility, and functionality of the original OpenBiblio codebase while preserving its lightweight architecture.
 
 Named in honor of Burauen, Leyte, Philippines, this project is maintained as an independent open-source initiative.

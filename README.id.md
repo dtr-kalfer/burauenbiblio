@@ -10,7 +10,7 @@
 
 **BurauenBiblio** merupakan pengembangan turunan dari sistem manajemen perpustakaan **OpenBiblio** yang asli, dimodernisasi agar kompatibel dengan lingkungan PHP 8.3 serta disesuaikan dengan kebutuhan operasional perpustakaan kecil dan institusi pendidikan.
 
-> **Penting – Versi Sebelumnya:** Versi-versi terdahulu tetap tersedia hanya untuk keperluan referensi historis dan pengembangan, serta tidak direkomendasikan untuk instalasi baru. Silakan unduh dan gunakan **rilis terbaru v5.0**.
+![BurauenBiblio system](./readme_assets/revised_burauenbiblio.webp)
 
 Proyek ini berfokus pada peningkatan kemudahan pemeliharaan, keamanan, kompatibilitas, dan fungsionalitas dari basis kode OpenBiblio dengan tetap mempertahankan arsitekturnya yang ringan.
 
@@ -30,6 +30,8 @@ Lihat [CHANGELOG.md](CHANGELOG.md) untuk riwayat pengembangan dan informasi pemb
 ## Status Proyek
 
 BurauenBiblio saat ini digunakan secara aktif di **Burauen Community College (BCC)** untuk mendukung kegiatan katalogisasi perpustakaan, sirkulasi, pengelolaan koleksi, dan operasional internal perpustakaan.
+
+> **Penting – Versi Sebelumnya:** Versi-versi terdahulu tetap tersedia hanya untuk keperluan referensi historis dan pengembangan, serta tidak direkomendasikan untuk instalasi baru. Silakan unduh dan gunakan **rilis terbaru v5.0**.
 
 Implementasi sistem di institusi tersebut saat ini mengelola ribuan rekaman bibliografi dan eksemplar buku fisik.
 
