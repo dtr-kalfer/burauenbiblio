@@ -248,8 +248,6 @@ BurauenBiblio saat ini sedang menjalani serangkaian peningkatan dan penyempurnaa
 
 Pembaruan mendatang akan mencakup peningkatan keamanan, modernisasi kode, kemudahan pemeliharaan, serta penyempurnaan alur kerja perpustakaan yang sudah ada. Informasi lebih lanjut akan didokumentasikan dalam catatan rilis dan changelog terkait.
 
-**Silakan kunjungi kembali repositori ini setelah versi terbaru resmi dirilis. Terima kasih atas kesabaran Anda!**
-
 ## Kontribusi dan Dukungan Proyek
 
 BurauenBiblio merupakan inisiatif modernisasi perangkat lunak sumber terbuka yang independen dan dikembangkan berdasarkan sistem OpenBiblio asli.
