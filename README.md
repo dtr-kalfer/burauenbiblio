@@ -206,6 +206,7 @@ Development priorities include:
 - Maintaining compatibility with modern PHP environments.
 - Supporting interoperability with external library metadata services.
 - Improving documentation and deployment practices.
+- Improve and add different language support. (Currently supports Bahasa Indonesia)
 
 The project continues to favor lightweight technologies and practical solutions suitable for small libraries and educational institutions, without introducing unnecessary frontend framework overhead.
 
