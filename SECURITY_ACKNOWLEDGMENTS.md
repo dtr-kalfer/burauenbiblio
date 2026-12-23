@@ -10,12 +10,6 @@ software safer and more reliable.
 
 ## Security Researchers
 
-### Liwat
-
-- Contribution: Responsible Offensive Security Assessment & Penetration Test Report
-- Recognition: BurauenBiblio security improvements and overall in-scope sub-domains
-- Year: 2026
-
 ### Bruno Coelho Moraes
 
 - Contribution: Responsible disclosure of an User/Admin Authorization Vulnerability Report.
