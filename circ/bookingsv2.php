@@ -107,6 +107,10 @@ h3.tagged {
   if (isset($_REQUEST['tab'])) {
     $tab = $_REQUEST['tab'];
   }
+  // Security fix: pin the role tab for this page. --F.Tumulak
+  if ($tab !== 'circulation') {
+    $tab = 'circulation';
+  }
   if (isset($_REQUEST['nav'])) {
     $nav = $_REQUEST['nav'];
   }
