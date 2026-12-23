@@ -1,5 +1,6 @@
 <?php
 require_once("../shared/common.php");
+$tab = "admin";
 require_once("../shared/logincheck.php");
 
   require_once __DIR__ . '/../autoload.php';
@@ -33,4 +34,3 @@ try {
     // You can log this instead if you prefer
     header("Location: borrow_policy.php?msg=Error:+".$e->getMessage());
 }
-
