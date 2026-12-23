@@ -142,7 +142,11 @@ declare(strict_types=1);
     $allowCk = Settings::get('allow_auto_db_check');
     [$crntHash, $crntSize] = getOBVersionHash();
     if (($crntHash != $prevHash) && (str_contains($_SERVER['PHP_SELF'], 'dbChkrForms.php') === false) && ($allowCk == 'Y')) {
-      header('Location: ../admin/dbChkrForms.php?tab=auto&rtnTo=' . $_SERVER['PHP_SELF']);
+      // Security fix: dbChkrForms.php is now admin-only, so only redirect
+      // administrators there; other staff just continue normally. --F.Tumulak
+      if (!empty($_SESSION['hasAdminAuth'])) {
+        header('Location: ../admin/dbChkrForms.php?tab=auto&rtnTo=' . $_SERVER['PHP_SELF']);
+      }
     }
     Settings::set('version_hash', $crntHash);
     Settings::set('OBsize', $crntSize);
