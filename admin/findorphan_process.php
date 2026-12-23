@@ -9,16 +9,14 @@
  */
 
 // Guard Doggy - Ensure authentication & permissions
-		require_once("../shared/guard_doggy.php");
+// Security fix: admin-only endpoint (discloses orphaned biblio records).
+// --F.Tumulak
+    require_once("../shared/guard_doggy_admin.php");
 
-		require_once __DIR__ . '/../autoload.php'; // adjust the ../ if necessary depending on your source path.
-		use Orphan\MyOrphan;
-		
-		$result = new MyOrphan();
-		$stmt = $result->MyOrphan_find();
-		
-		echo "<p>" . $stmt['message'] . "</p>";
-		
-			
-		
+    require_once __DIR__ . '/../autoload.php'; // adjust the ../ if necessary depending on your source path.
+    use Orphan\MyOrphan;
 
+    $result = new MyOrphan();
+    $stmt = $result->MyOrphan_find();
+
+    echo "<p>" . $stmt['message'] . "</p>";
