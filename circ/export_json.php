@@ -3,6 +3,7 @@
    * See the file COPYRIGHT.html for more details.
    */
 require_once("../shared/common.php");
+$tab = "circulation";
 require_once(REL(__FILE__, "../shared/logincheck.php"));
 require_once __DIR__ . '/../autoload.php';
 
