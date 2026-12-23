@@ -2,7 +2,8 @@
   /* This file is part of a copyrighted work; it is distributed with NO WARRANTY.
    * See the file COPYRIGHT.html for more details.
    */
-  require_once("../shared/guard_doggy.php");
+  require_once("../shared/guard_doggy_role.php");
+  guardRequireRole('hasCatalogAuth', 'cataloging');
   require_once("../includes/fpdf/fpdf.php");
   require_once __DIR__ . '/../autoload.php';
   use Card_catalog\CardCatalog;
@@ -58,7 +59,7 @@
             $dimension = str_ireplace('mm', 'millimeter', $dimension);
             $dimension = str_ireplace('cm', 'centimeter', $dimension);
 
-            $phys_desc .= " ; " . $dimension;         
+            $phys_desc .= " ; " . $dimension;
         }
 
         $pdf->MultiCell(150, 5, $phys_desc, 0, 'L');
