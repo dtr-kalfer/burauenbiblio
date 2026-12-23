@@ -2,18 +2,19 @@
 /* This file is part of a copyrighted work; it is distributed with NO WARRANTY.
  * See the file COPYRIGHT.html for more details.
  */
- 
+
   $cache = NULL;
   require_once("../shared/common.php");
-  require_once("../shared/guard_doggy.php");
-  
+  require_once("../shared/guard_doggy_role.php");
+  guardRequireRole('hasToolsAuth', 'tools');
+
   $tab = "tools";
   $nav = "plugMgr";
   $focus_form_name = "listForm";
   $focus_form_field = "pluginOK";
 
   require_once(REL(__FILE__, "../functions/inputFuncs.php"));
-  
+
   Page::header(array('nav'=>$tab.'/'.$nav, 'title'=>''));
 
 ?>
@@ -36,7 +37,6 @@
 <?php
     require_once(REL(__FILE__, '../shared/footer.php'));
   require_once(REL(__FILE__, "../tools/plugMgr_js.php"));
-?>  
+?>
 </body>
 </html>
-
