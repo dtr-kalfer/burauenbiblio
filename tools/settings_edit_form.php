@@ -9,7 +9,8 @@
 
 $cache = NULL;
 require_once("../shared/common.php");
-require_once("../shared/guard_doggy.php");
+require_once("../shared/guard_doggy_role.php");
+guardRequireRole('hasToolsAuth', 'tools');
 require_once(REL(__FILE__, "../classes/Form.php"));
 
 $tab = "tools";
@@ -38,4 +39,3 @@ Form::display(array(
 INSERT INTO `settings` (`name`, `position`, `title`, `type`, `width`, `type_data`, `validator`, `value`, `menu`)
 VALUES ('allow_auto_db_check', '28', 'Allow Database Auto-Integrity Check', 'bool', NULL, NULL, NULL, 'Y', 'tools');
 */
-
