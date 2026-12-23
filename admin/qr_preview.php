@@ -2,7 +2,7 @@
 /* This file is part of a copyrighted work; it is distributed with NO WARRANTY.
  * See the file COPYRIGHT.html for more details. --F. Tumulak 1/30/2026
  */
-require_once("../shared/guard_doggy.php");
+require_once("../shared/guard_doggy_admin.php");
 
 $code = $_GET['code'] ?? '';
 
@@ -32,7 +32,7 @@ $ts = time();
   </button>
 
   <div id="qr-save-status" style="margin-top:10px; border: none;"></div>
-  
+
   <button
   hx-get="qr_clear.php"
   hx-target="#qr-save-status"
@@ -42,4 +42,3 @@ $ts = time();
   </button>
 
 </div>
-

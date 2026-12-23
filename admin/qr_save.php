@@ -2,7 +2,7 @@
 /* This file is part of a copyrighted work; it is distributed with NO WARRANTY.
  * See the file COPYRIGHT.html for more details. --F. Tumulak 1/30/2026
  */
-require_once("../shared/guard_doggy.php");
+require_once("../shared/guard_doggy_admin.php");
 require_once __DIR__ . '/../shared/phpqrcode/qrlib.php';
 
 $fontFile = __DIR__ . '/../shared/fonts/DejaVuSansMono.ttf';
@@ -98,4 +98,3 @@ echo "
   document.getElementById('qr-counter').innerText = {$count};
 </script>
 ";
-
