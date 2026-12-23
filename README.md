@@ -258,7 +258,7 @@ We appreciate the individuals who take the time to review BurauenBiblio, respons
 
 - **Bruno Coelho Moraes** – For independently identifying and responsibly reporting an authorization vulnerability.
 
-We sincerely appreciate your contributions!
+and to others out there, we sincerely appreciate your contributions!
 
 
 See [Security Acknowledgments](SECURITY_ACKNOWLEDGMENTS.md).
