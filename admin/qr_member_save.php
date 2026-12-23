@@ -6,7 +6,7 @@
  *   ?mbrid=123   -> add one member
  *   ?all=1       -> add every member that has a qrcode (up to batch max)
  */
-require_once(__DIR__ . '/../shared/guard_doggy.php');
+require_once(__DIR__ . '/../shared/guard_doggy_admin.php');
 require_once(__DIR__ . '/../classes/ConnectDB.php');
 require_once(__DIR__ . '/../shared/phpqrcode/qrlib.php');
 require_once(__DIR__ . '/qr_settings.php');
