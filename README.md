@@ -256,7 +256,6 @@ We appreciate the individuals who take the time to review BurauenBiblio, respons
 
 **Special thanks to our security researchers:**
 
-- **Liwat** – For contributing to the project's security through independent review and responsible disclosure.
 - **Bruno Coelho Moraes** – For independently identifying and responsibly reporting an authorization vulnerability.
 
 We sincerely appreciate your contributions!
