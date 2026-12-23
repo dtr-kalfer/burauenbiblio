@@ -5,7 +5,7 @@
  * Shared helper for MEMBER QR label generation & batch saving.
  * Label layout: QR code + member name + student/faculty ID number.
  */
-require_once(__DIR__ . '/../shared/guard_doggy.php');
+require_once(__DIR__ . '/../shared/guard_doggy_admin.php');
 require_once(__DIR__ . '/../classes/ConnectDB.php');
 require_once(__DIR__ . '/../shared/phpqrcode/qrlib.php');
 require_once(__DIR__ . '/qr_settings.php');
