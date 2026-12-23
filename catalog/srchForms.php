@@ -21,6 +21,13 @@ require_once REL(__FILE__, '../functions/inputFuncs.php');
 // ---------------------------------------------------------------------------
 $tab = strtolower((string) ($_REQUEST['tab'] ?? ''));
 
+// Security fix: $tab comes from the request and is echoed into the page
+// (including an unescaped JS string in itemDisplayJs.php), so restrict it
+// to the values this page actually supports. --F.Tumulak
+if (!in_array($tab, array('cataloging', 'user', 'rpt', 'working', 'circulation'), true)) {
+  $tab = 'cataloging';
+}
+
 $title = match ($tab) {
   'user'   => T('Library Catalog'),
   'rpt'    => T('ReportSelection'),
