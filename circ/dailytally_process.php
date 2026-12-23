@@ -2,7 +2,8 @@
 /* This file is part of a copyrighted work; it is distributed with NO WARRANTY.
  * See the file COPYRIGHT.html for more details. --F.Tumulak
  */
-require_once("../shared/guard_doggy.php"); //mini csrf-protection F.Tumulak
+require_once("../shared/guard_doggy_role.php"); //mini csrf-protection F.Tumulak
+guardRequireRole('hasCircAuth', 'circulation');
 
 require_once __DIR__ . '/../autoload.php'; // adjust the ../ if necessary depending on your source path.
 use Daily_Tally\Daily_Tally;
@@ -35,4 +36,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
            . "</div>";
     }
 }
-
