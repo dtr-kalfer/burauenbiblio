@@ -1,12 +1,13 @@
 <?php
-	/* This file is part of a copyrighted work; it is distributed with NO WARRANTY.
-	 * See the file COPYRIGHT.html for more details. --F.Tumulak
-	 *
-	 * Security fix: added guard_doggy.php to match the other JSON export
-	 * endpoints (export_json.php, exportcirctojson.php) — attendance
-	 * data should not be downloadable without an authenticated session.
-	 */
-require_once("../shared/guard_doggy.php");
+  /* This file is part of a copyrighted work; it is distributed with NO WARRANTY.
+   * See the file COPYRIGHT.html for more details. --F.Tumulak
+   *
+   * Security fix: added guard_doggy.php to match the other JSON export
+   * endpoints (export_json.php, exportcirctojson.php) — attendance
+   * data should not be downloadable without an authenticated session.
+   */
+require_once("../shared/guard_doggy_role.php");
+guardRequireRole('hasAdminAuth', 'administrator');
 require_once("../catalog/class/Qtest.php");
 
 $mypass = new Qtest;
@@ -41,7 +42,7 @@ $end_date = $end . '-01';
 // OLD sql format removed --F.Tumulak
 
 $sql = "
-    SELECT 
+    SELECT
         user_type,
         course,
         DATE_FORMAT(date, '%Y-%m') AS month,
@@ -66,4 +67,3 @@ $stmt->execute([$start_date, $end_date]);
 $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 echo json_encode($data, JSON_PRETTY_PRINT);
-
