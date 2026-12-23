@@ -2,18 +2,19 @@
 /* This file is part of a copyrighted work; it is distributed with NO WARRANTY.
  * See the file COPYRIGHT.html for more details.
  */
- 
+
   $cache = NULL;
   require_once("../shared/common.php");
-  require_once("../shared/guard_doggy.php");
+  require_once("../shared/guard_doggy_role.php");
+  guardRequireRole('hasToolsAuth', 'tools');
   $tab = "tools";
   $nav = "valid";
   $focus_form_name = "showForm";
   $focus_form_field = "";
 
   require_once(REL(__FILE__, "../functions/inputFuncs.php"));
-  
-  
+
+
   Page::header(array('nav'=>$tab.'/'.$nav, 'title'=>''));
 
 ?>
@@ -64,7 +65,7 @@
     </td>
     <td>
       <input id="code" name="code" type="text" size="20" maxlength="20" required aria-required="true" />
-      <span class="addOnly reqd">*</span>    
+      <span class="addOnly reqd">*</span>
     </td>
   </tr>
   <tr>
@@ -112,11 +113,10 @@
 
 <?php
   require_once(REL(__FILE__,'../shared/footer.php'));
-  
+
   require_once(REL(__FILE__, "../classes/JSAdmin.php"));
   require_once(REL(__FILE__, "../tools/validJs6.php"));
-?>  
+?>
 
 </body>
 </html>
-
