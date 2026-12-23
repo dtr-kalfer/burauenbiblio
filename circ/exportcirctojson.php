@@ -1,7 +1,8 @@
 <?php
-require_once("../shared/guard_doggy.php");
+require_once("../shared/guard_doggy_role.php");
+guardRequireRole('hasCircAuth', 'circulation');
 
-require_once("circ_function2.php"); 
+require_once("circ_function2.php");
 require_once("../catalog/class/Qtest.php");
 
 $mypass = new Qtest;
@@ -32,4 +33,3 @@ header('Content-Disposition: attachment; filename="report_' . $startMonth . '_to
 
 // Output the data
 echo getDataJSON($pdo, $startMonth, $endMonth);
-
