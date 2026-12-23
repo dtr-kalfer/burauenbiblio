@@ -1,6 +1,7 @@
 <?php
 require_once("../shared/common.php");
-require_once("../shared/guard_doggy.php");
+require_once("../shared/guard_doggy_role.php");
+guardRequireRole('hasAdminAuth', 'administrator');
 require_once __DIR__ . '/../autoload.php';
 
 use DDC\DDCSummary;
