@@ -2,7 +2,8 @@
   /* This file is part of a copyrighted work; it is distributed with NO WARRANTY.
    * See the file COPYRIGHT.html for more details.
    */
-    require_once("../shared/guard_doggy.php");
+    require_once("../shared/guard_doggy_role.php");
+    guardRequireRole('hasCircAuth', 'circulation');
 
     $rank = 1;
     foreach ($stmt['content'] as $row): ?>
@@ -17,4 +18,3 @@
 
   </tbody>
 </table>
-
