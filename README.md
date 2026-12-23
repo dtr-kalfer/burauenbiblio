@@ -248,6 +248,17 @@ BurauenBiblio is currently undergoing a series of improvements and code refineme
 
 The upcoming updates will include security enhancements, code modernization, improved maintainability, and refinements to existing library workflows. Further details will be documented in the corresponding release notes and changelog.
 
+## Security
+
+For reporting security vulnerabilities, please refer to
+[SECURITY.md](SECURITY.md).
+
+We also recognize individuals who have contributed to
+improving the project's security through responsible
+disclosure.
+
+See [Security Acknowledgments](SECURITY_ACKNOWLEDGMENTS.md).
+
 ## Contributing and Supporting the Project
 
 BurauenBiblio is an independent open-source modernization effort built upon the original OpenBiblio system.
