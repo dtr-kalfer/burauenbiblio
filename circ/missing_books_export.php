@@ -3,7 +3,8 @@
  * See the file COPYRIGHT.html for more details.
  */
 require_once("../shared/common.php");
-require_once("../shared/guard_doggy.php");
+require_once("../shared/guard_doggy_role.php");
+guardRequireRole('hasCircAuth', 'circulation');
 // We don't need a full page render for a JSON export, just the data.
 // So, we skip the header, nav, and other HTML.
 
