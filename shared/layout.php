@@ -3,73 +3,78 @@
  * See the file COPYRIGHT.html for more details.
  */
 
-	require_once("../shared/common.php");
+        require_once("../shared/common.php");
 
-	require_once(REL(__FILE__, '../classes/Report.php'));
-	require_once(REL(__FILE__, '../classes/Params.php'));
+        require_once(REL(__FILE__, '../classes/Report.php'));
+        require_once(REL(__FILE__, '../classes/Params.php'));
 
-	if (isset($_REQUEST['tab'])) {
-		$tab = $_REQUEST['tab'];
-	} else {
-		$tab = 'reports';
-	}
-	require_once(REL(__FILE__, "../shared/logincheck.php"));
+        if (isset($_REQUEST['tab'])) {
+                $tab = $_REQUEST['tab'];
+        } else {
+                $tab = 'reports';
+        }
+        // Security fix: only accept the tabs that legitimately link here, so a
+        // caller cannot pass another tab to satisfy the role check. --F.Tumulak
+        if (!in_array($tab, array('reports', 'circulation', 'admin', 'cataloging'), true)) {
+                $tab = 'reports';
+        }
+        require_once(REL(__FILE__, "../shared/logincheck.php"));
 
-	assert(preg_match("/^[-_A-Za-z0-9]+\$/", $_REQUEST["name"]));
-	$filename = '../layouts/'.$_REQUEST["name"].'.php';
-	if (!is_readable($filename)) {
-		$filename = '../layouts/default/'.$_REQUEST["name"].'.php';
-	}
-	assert(is_readable($filename));
-	require_once($filename);
-	## get reference to class contained in '$filename'
-	$classname = 'Layout_'.$_REQUEST["name"];
-	assert(class_exists($classname));
+        assert(preg_match("/^[-_A-Za-z0-9]+\$/", $_REQUEST["name"]));
+        $filename = '../layouts/'.$_REQUEST["name"].'.php';
+        if (!is_readable($filename)) {
+                $filename = '../layouts/default/'.$_REQUEST["name"].'.php';
+        }
+        assert(is_readable($filename));
+        require_once($filename);
+        ## get reference to class contained in '$filename'
+        $classname = 'Layout_'.$_REQUEST["name"];
+        assert(class_exists($classname));
 
-	$rpt = Report::load($_REQUEST['rpt']);
-	//$rpt = Report::load($_REQUEST['rpt'],1,9999);
-	assert($rpt != NULL);
+        $rpt = Report::load($_REQUEST['rpt']);
+        //$rpt = Report::load($_REQUEST['rpt'],1,9999);
+        assert($rpt != NULL);
 
-	// Rendering a large layout can take a while.
-	set_time_limit(90);
+        // Rendering a large layout can take a while.
+        set_time_limit(90);
 
-	$l = new $classname;
-	if (method_exists($l, 'paramDefs')) {
-		$defs = $l->paramDefs();
-	} else {
-		$defs = array();
-	}
-	if (empty($defs) or isset($_REQUEST['filled'])) {
-		$params = new Params;
-		$errs = $params->loadCgi_el($defs, 'lay_');
-		if (empty($errs)) {
-			if (method_exists($l, 'init')) {
-				$l->init($params);
-			}
-			$l->render($rpt);
-			exit();
-		} else {
-			list($msg, $fielderrs) = FieldError::listExtract($errs);
-			if ($msg) {
-				$_REQUEST['msg'] = $msg;
-			}
-			$_SESSION['postVars'] = mkPostVars();
-			$_SESSION['pageErrors'] = $fielderrs;
-		}
-	}
+        $l = new $classname;
+        if (method_exists($l, 'paramDefs')) {
+                $defs = $l->paramDefs();
+        } else {
+                $defs = array();
+        }
+        if (empty($defs) or isset($_REQUEST['filled'])) {
+                $params = new Params;
+                $errs = $params->loadCgi_el($defs, 'lay_');
+                if (empty($errs)) {
+                        if (method_exists($l, 'init')) {
+                                $l->init($params);
+                        }
+                        $l->render($rpt);
+                        exit();
+                } else {
+                        list($msg, $fielderrs) = FieldError::listExtract($errs);
+                        if ($msg) {
+                                $_REQUEST['msg'] = $msg;
+                        }
+                        $_SESSION['postVars'] = mkPostVars();
+                        $_SESSION['pageErrors'] = $fielderrs;
+                }
+        }
 
-	# Must ask for parameters
-	$nav = "layoutparams";
-	$focus_form_name = "layoutparamform";
-	$focus_form_field = "lay_skip";
+        # Must ask for parameters
+        $nav = "layoutparams";
+        $focus_form_name = "layoutparamform";
+        $focus_form_field = "lay_skip";
 
-	Page::header(array('nav'=>$tab.'/'.$nav, 'title'=>''));
+        Page::header(array('nav'=>$tab.'/'.$nav, 'title'=>''));
 
-	require(REL(__FILE__, "../shared/get_form_vars.php"));
+        require(REL(__FILE__, "../shared/get_form_vars.php"));
 
-	if (isset($_REQUEST['msg'])) {
-		echo '<p class="error">'.H($_REQUEST['msg']).'</p>';
-	}
+        if (isset($_REQUEST['msg'])) {
+                echo '<p class="error">'.H($_REQUEST['msg']).'</p>';
+        }
 ?>
 <h3><?php echo T('Circulation'); ?></h3>
 
@@ -82,10 +87,9 @@
 <input type="hidden" name="filled" value="<?php echo H('1') ?>" />
 
 <?php
-	Params::printForm($defs, 'lay_');
+        Params::printForm($defs, 'lay_');
 ?>
 
 <input type="submit" value="<?php echo T("Submit"); ?>" class="button" />
 </fieldset>
 </form>
-
