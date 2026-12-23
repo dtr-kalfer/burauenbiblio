@@ -17,16 +17,16 @@
   $pubDateTxt = T("Publication Date");
   $pubNameTxt = T("Publisher");
   $pubLocTxt  = T("Publication Location");
-    
+
     require_once(REL(__FILE__, "../functions/inputFuncs.php"));
+    $tab = "cataloging";
     require_once(REL(__FILE__, "../shared/logincheck.php"));
-  
+
   require_once(REL(__FILE__, "../model/MediaTypes.php"));
   require_once(REL(__FILE__, "../model/Collections.php"));
-  
+
   $defBarcodeDigits = $_SESSION['item_barcode_width'];
 
-  $tab = "cataloging";
   $nav = "newItem";
     $focus_form_name = "lookupForm";
     $focus_form_field = "lookupVal";
@@ -125,12 +125,12 @@ th.colHead { white-space: nowrap; }
           <input type="submit" id="srchBtn" name="srchBtn" class="col1"value="<?php echo T("Search");?>" />
         </div>
       </fieldset>
-      
-      
+
+
     </fieldset>
     </form>
   </div>
-  
+
   <!-- =================================================== -->
   <div id="waitDiv">
     <table>
@@ -215,11 +215,10 @@ th.colHead { white-space: nowrap; }
   <!-- =================================================== -->
 <?php
     require_once(REL(__FILE__,'../shared/footer.php'));
-  
+
   //require_once(REL(__FILE__, "../catalog/itemEditorJs.php"));
 
   require_once(REL(__FILE__, "../catalog/newItemJs.php"));
 ?>
 </body>
 </html>
-
