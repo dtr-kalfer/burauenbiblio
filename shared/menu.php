@@ -12,7 +12,6 @@ function staff_menu() {
     Nav::node('circulation/search', T("SearchResults"));
 
     Nav::node('circulation/bookings_v2', T("Bookings"), '../circ/bookingsv2.php'); // new booking class based --F.Tumuak
-    // Nav::node('circulation/bookings', T("Bookings"), '../circ/bookings.php?type=holds'); obsolete --F.Tumulak
     Nav::node('circulation/bookings/cart', T("Booking Cart")); //booking cart removed --Ferdinand Tumulak
     Nav::node('circulation/bookings/pending', T("Pending Bookings"));
 
@@ -48,13 +47,8 @@ function staff_menu() {
     Nav::node('cataloging/localSearch', T("Existing Items"), "../catalog/srchForms.php");
     Nav::node('cataloging/newItem', T("New Item"), "../catalog/newItemForms.php");
     
-
-    //if (isset($_SESSION['rpt_BiblioSearch'])) {
-    //  Nav::node('cataloging/search', T("old search results"), '../shared/biblio_search.php?searchType=previous&tab='.U($tab));
-    //}
     Nav::node('cataloging/tagged', T("Tagged Items"), "../catalog/taggedItems.php");
-    
-    // Nav::node('cataloging/cart', T("Tagged Items"), '../shared/req_cart2.php?type=request_cart'); obsolete --F.Tumulak
+
       $params = 'bibid='.U(isset($_REQUEST["bibid"]));
       if (isset($_REQUEST['rpt']) and isset($_REQUEST['seqno'])) {
         $params .= '&rpt='.U($_REQUEST['rpt']);
@@ -63,17 +57,6 @@ function staff_menu() {
 
       $menu_params = $menu_params ?? [];
 
-      
-    //  Nav::node('cataloging/biblio/editmarc', T("Edit MARC"), "../catalog/biblio_marc_edit_form.php?".$params);
-    //  Nav::node('cataloging/biblio/editstock', T("Edit Stock Info"));
-    //  Nav::node('cataloging/biblio/newlike', T("New Like"), "../catalog/biblio_new_like.php?".$menu_params);
-      
-    //  Nav::node('cataloging/biblio/bookings', T("Item Bookings"), "../reports/run_report.php?type=bookings");
-    //  Nav::node('cataloging/biblio/holds', T("Hold Requests"), "../catalog/biblio_hold_list.php?".$params);
-
-    
-    // Nav::node('cataloging/upload_csv', T("CSVImport"), "../catalog/importCsvForms.php"); // Sorry, the backend part is not working or still work in progress by orig. author -F.Tumulak
-    // Nav::node('cataloging/doiSearch', T("doiSearch"), '../opac/doiSearchForms.php');
     Nav::node('cataloging/print_card_catalog', T("Print Catalog"), "../catalog/print_card_catalog.php"); // new feature Card catalog print --F.Tumulak 
     Nav::node('cataloging/missing_thumbnails', T("Thumbnail check"), "../catalog/thumbnail_check.php"); // new feature Card catalog print --F.Tumulak 
   }
@@ -142,24 +125,7 @@ function staff_menu() {
     Nav::node('tools', T("Tools"), '../tools/index.php');
     Nav::node('tools/settings', T("System Settings"), '../tools/settings_edit_form.php?reset=Y');
     Nav::node('tools/plugins', T("Plugin Manager"), '../tools/plugMgr_form.php');
-    //Nav::node('tools/valid', T("Input Validations"), '../tools/validForm.php');
-    //Nav::node('tools/system', T("WebServerInformation"), '../install/phpinfo.php');
-    //Nav::node('tools/system', T("DbServerInformation"), '../tools/DBConfigForms.php');
-    //Nav::node('tools/system', T("SystemDocumentation"), '../docs/index.php');
-    //Nav::node('tools/system', T("Crude YAZ Test"), '../tools/yazTest.php');
-    //Nav::node('install/system', T("Install"), '../install/index.php');
   }
-  
-  ##-------------------------------------------------------------------------------------##
-    //Nav::node('working', T("Under Construction"), '../working/index.php');
-    //Nav::node('working/testApp', T("MARCImport"), "../catalog/importMarcForms.php");
-    //Nav::node('working/testApp', T("CSVImport"), "../catalog/importCsvForms.php");
-
-  ##-------------------------------------------------------------------------------------##
-  // $text = Settings::get('help_link');
-  // $helpurl = "javascript:popSecondary('" . $text . "');";
-
-  // Nav::node('help', T("Help"), $helpurl);
   
   ##-------------------------------------------------------------------------------------##
   ## #######################################
