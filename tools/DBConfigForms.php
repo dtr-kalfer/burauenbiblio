@@ -2,10 +2,11 @@
 /* This file is part of a copyrighted work; it is distributed with NO WARRANTY.
  * See the file COPYRIGHT.html for more details.
  */
- 
+
   $cache = NULL;
   require_once("../shared/common.php");
-  require_once("../shared/guard_doggy.php");
+  require_once("../shared/guard_doggy_role.php");
+  guardRequireRole('hasToolsAuth', 'tools');
   $tab = "tools";
   $nav = "chgColl";
   $focus_form_name = "chgForm";
@@ -62,21 +63,20 @@
           <br />
           <input type="button" id="action" name="action" value="Change Database" />
        </form>
-    </fieldset>   
+    </fieldset>
   </section>
-  
+
   <section id="rsltsArea">
     <fieldset id="chgRslts">
     <legend><?php echo T("Changing collation in all %db% tables"); ?></legend>
     </fieldset>
   </section>
-  
+
   <div id="msgDiv"><fieldSet id="userMsg"></fieldset></div>
 
 <?php
   require_once(REL(__FILE__,'../shared/footer.php'));
   require_once(REL(__FILE__,'../tools/DBConfigJs.php'));
-?>  
+?>
 </body>
 </html>
-
