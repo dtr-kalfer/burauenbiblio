@@ -8,7 +8,8 @@
  */
 
 require_once("../shared/common.php");
-require_once("../shared/guard_doggy.php");
+require_once("../shared/guard_doggy_role.php");
+guardRequireRole('hasToolsAuth', 'tools');
 require_once(REL(__FILE__, "../classes/Form.php"));
 
 $tab = "admin";
@@ -27,14 +28,14 @@ list($settings, $errs) = $form->getCgi_el(Settings::getFormFields('tools'));
 if (empty($errs)) {
   $settingsObj = new Settings();
   $errs = $settingsObj->setAll_el($settings);
-  
-  
-  setSessionFmSettings();
-  
-  
-  
 
-  
+
+  setSessionFmSettings();
+
+
+
+
+
 }
 else if (!empty($errs)) {
   $_SESSION["postVars"] = $_POST;
@@ -45,4 +46,3 @@ else if (!empty($errs)) {
 
 header("Location: ../tools/settings_edit_form.php?updated=Y");
 exit();
-
