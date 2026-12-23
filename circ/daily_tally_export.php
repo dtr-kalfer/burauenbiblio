@@ -6,7 +6,8 @@
  * Standalone JSON export for daily book tally
  * Works with start_date & end_date GET parameters
  */
-require_once("../shared/guard_doggy.php");
+require_once("../shared/guard_doggy_role.php");
+guardRequireRole('hasCircAuth', 'circulation');
 require_once("../catalog/class/Qtest.php");
 
 $mypass = new Qtest;
@@ -26,7 +27,7 @@ $start_date = $_GET['start_date'] ?? date('Y-m-d', strtotime('-7 days'));
 $end_date   = $_GET['end_date'] ?? date('Y-m-d');
 
 $sql = "
-SELECT 
+SELECT
     DATE(start_date + INTERVAL n DAY) AS activity_date,
     COALESCE(COUNT(a.id), 0) AS total_books
 FROM (
@@ -34,7 +35,7 @@ FROM (
            @end   := DATE(?) AS end_date
 ) params
 JOIN (
-    SELECT 0 n UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 
+    SELECT 0 n UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3
          UNION ALL SELECT 4 UNION ALL SELECT 5 UNION ALL SELECT 6
          UNION ALL SELECT 7 UNION ALL SELECT 8 UNION ALL SELECT 9
          UNION ALL SELECT 10 UNION ALL SELECT 11 UNION ALL SELECT 12
@@ -61,5 +62,3 @@ header('Content-Type: application/json');
 header('Content-Disposition: attachment; filename="daily_tally.json"');
 echo json_encode($rows, JSON_PRETTY_PRINT);
 exit;
-
-
