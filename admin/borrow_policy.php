@@ -1,5 +1,7 @@
 <?php
 require_once("../shared/common.php");
+$tab = "admin";
+$nav = "borrow_policy";
 require_once("../shared/logincheck.php");
 Page::header(['nav' => 'admin/borrow_policy', 'title' => T("Collection Setup: Borrow Time Limit Policy")]);
 
@@ -101,5 +103,3 @@ document.getElementById('rpt_c_code').addEventListener('change', function () {
     }
 });
 </script>
-
-
