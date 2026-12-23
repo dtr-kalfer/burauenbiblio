@@ -42,9 +42,9 @@
 
   $tab="admin";
   $nav="qr_code";
-  if (isset($_REQUEST['tab'])) {
-    $tab = $_REQUEST['tab'];
-  }
+  // Security fix: $tab was taken from the request, so a caller could pass
+  // ?tab=anything to skip logincheck.php's admin role check.  QR generation
+  // is admin-only — pin the tab. --F.Tumulak
   if (isset($_REQUEST['nav'])) {
     $nav = $_REQUEST['nav'];
   }
@@ -52,7 +52,7 @@
 
   Page::header(array('nav'=>$tab.'/'.$nav, 'title'=>''));
 
-  require_once("../shared/guard_doggy.php");
+  require_once("../shared/guard_doggy_admin.php");
 
   $qrDir = __DIR__ . '/qr_code_images';
   $qrCount = is_dir($qrDir) ? count(glob($qrDir . '/*.png')) : 0;
@@ -162,4 +162,3 @@
   <section id="qr-result" style="margin-top:20px;"></section>
   <div id="qr-print-preview" style="margin-top:20px;"></div>
 </section>
-
