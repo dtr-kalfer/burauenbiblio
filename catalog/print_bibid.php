@@ -3,7 +3,8 @@
    * See the file COPYRIGHT.html for more details.
    */
     // Guard Doggy - Ensure authentication & permissions
-    require_once("../shared/guard_doggy.php");
+    require_once("../shared/guard_doggy_role.php");
+    guardRequireRole('hasCatalogAuth', 'cataloging');
 
     require_once __DIR__ . '/../autoload.php'; // adjust the ../ if necessary depending on your source path.
     use Card_catalog\CardCatalog;
