@@ -4,13 +4,14 @@
  */
 
   require_once("../shared/common.php");
-  require_once("../shared/guard_doggy.php");
+  require_once("../shared/guard_doggy_role.php");
   require_once(REL(__FILE__, "../shared/logincheck.php"));
 
   /*
-   * Security note: logincheck.php enforces the "tools" tab authorization
-   * (hasToolsAuth) because $tab is set by the calling form plugMgr_form.php.
-   * To be safe when hit directly, also require an authenticated session here. --F.Tumulak
+   * Security note: logincheck.php only enforces the "tools" tab authorization
+   * (hasToolsAuth) when $tab is set — it is set by the calling form
+   * plugMgr_form.php, NOT when this endpoint is hit directly.  So enforce the
+   * role explicitly here. --F.Tumulak
    */
   if (empty($_SESSION['userid'])) {
       http_response_code(401);
@@ -18,6 +19,8 @@
       echo json_encode(['error' => 'Authentication required']);
       exit;
   }
+
+  guardRequireRole('hasToolsAuth', 'tools');
 
   if ((empty($_REQUEST['mode']))&& (!empty($_REQUEST['editMode']))) {
     $_REQUEST['mode'] = $_REQUEST['editMode'];
