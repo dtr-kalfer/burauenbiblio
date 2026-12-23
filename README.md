@@ -250,12 +250,17 @@ The upcoming updates will include security enhancements, code modernization, imp
 
 ## Security
 
-For reporting security vulnerabilities, please refer to
-[SECURITY.md](SECURITY.md).
+For reporting security vulnerabilities, please refer to [SECURITY.md](SECURITY.md).
 
-We also recognize individuals who have contributed to
-improving the project's security through responsible
-disclosure.
+We appreciate the individuals who take the time to review BurauenBiblio, responsibly disclose security vulnerabilities, and help make the project safer.
+
+**Special thanks to our security researchers:**
+
+- **Liwat** – For contributing to the project's security through independent review and responsible disclosure.
+- **Bruno Coelho Moraes** – For independently identifying and responsibly reporting an authorization vulnerability.
+
+We sincerely appreciate your contributions!
+
 
 See [Security Acknowledgments](SECURITY_ACKNOWLEDGMENTS.md).
 
