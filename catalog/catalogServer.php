@@ -91,6 +91,13 @@ function requireAuthenticated(): void
 // 1. Dependencies
 // ---------------------------------------------------------------------------
 require_once ('../shared/common.php');
+
+// Security fix: the whole endpoint is staff-only.  Previously only the
+// write/delete modes checked a role, and three read modes
+// (doPhraseSearch, getCopyInfo, getPhoto) had NO check at all — a
+// POST-only, unauthenticated caller could search the catalogue and read
+// copy/photo data.  Require a valid staff session for every mode. --F.Tumulak
+requireAuthenticated();
 require_once REL(__FILE__, '../functions/inputFuncs.php');
 require_once REL(__FILE__, '../functions/utilFuncs.php');
 require_once REL(__FILE__, '../model/Settings.php');
