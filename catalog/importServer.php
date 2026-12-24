@@ -13,7 +13,7 @@
    */
   require_once("../shared/common.php");
   require_once("../shared/guard_doggy.php");
-  
+
   if (empty($_SESSION['userid'])) {
       http_response_code(401);
       header('Content-Type: application/json; charset=utf-8');
@@ -115,7 +115,9 @@ switch ($_POST['mode']){
       $nimp = 0;
       $nerrs = 0;
 
-      $opac_flg = (isset($_POST['opacFlg']) && $_POST['opacFlg'] == 'Y') ? 'Y' : 'N';
+      // OPAC toggle removed: the in-app OPAC is gone and the standalone
+      // new_opac/ reader treats opac_flg = 'N' as "visible".  Pin it. --F.Tumulak
+      $opac_flg = 'N';
       $material_cd = isset($_POST['materialCd']) ? $_POST['materialCd'] : '';
       $collection_cd = isset($_POST['collectionCd']) ? $_POST['collectionCd'] : '';
 

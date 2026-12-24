@@ -592,7 +592,7 @@ var ni = {
                   html += '<tr><td><?php echo T("Location"); ?></td><td>' + (hitData['260a'] || '') + '</td></tr>';
                   html += '<tr><td><?php echo T("Date"); ?></td><td>' + (hitData['260c'] || '') + '</td></tr>';
                   var id = 'host' + hostIndex + '-hit' + hitIndex;
-                  html += '<p><span style="border: text-align: right;" id="' + id + '"><input type="button" value="<?php echo T("This One"); ?>" /></span></p>';                  
+                  html += '<p><span style="border: text-align: right;" id="' + id + '"><input type="button" value="<?php echo T("This One"); ?>" /></span></p>';
                   html += '</table></form>';
                   html += '</fieldset>';
                   $('#choiceSpace').append(html);
@@ -654,7 +654,6 @@ var ni = {
       $('#marcBody').html(response);
       $('#selectionDiv td.filterable').hide();
       obib.reStripe2('biblioFldTbl','odd');
-      $('#opacFlg').val(['CHECKED','Y']);
 
       ni.doShowOne(ni.crntData,mediaType);
     });

@@ -72,16 +72,6 @@
         </tr>
 
         <tr>
-          <td colspan="3"><label for="opacFlg"><?php echo T("biblioFieldsOpacFlg"); ?>:</label></td>
-          <td colspan="2">
-            <select name="opacFlg" id="opacFlg">
-              <option value="Y" SELECTED><?php echo T("AnswerYes"); ?></option>
-              <option value="N"><?php echo T("AnswerNo"); ?></option>
-            </select>
-          </td>
-        </tr>
-
-        <tr>
           <td colspan="3">
             <label for="autoFlg"><?php echo T("Auto Barcode"); ?>
               is <?php echo ($_SESSION['item_autoBarcode_flg'] == 'Y'?T("ON"):T("OFF")); ?>.
