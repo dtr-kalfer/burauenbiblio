@@ -226,7 +226,6 @@ fetchCameras: function () {
         if (!($('#show_lib_info').is(':checked'))) params += "&show_lib_info=N";
         if (!($('#block_checkouts_when_fines_due').is(':checked'))) params += "&block_checkouts_when_fines_due=N";
         if (!($('#use_image_flg').is(':checked'))) params += "&use_image_flg=N";
-        if (!($('#opac_site_mode').is(':checked'))) params += "&opac_site_mode=N";
     //console.log('in doUpdate');
     $.post(set.url, params, function (response) {
       //console.log(response);
