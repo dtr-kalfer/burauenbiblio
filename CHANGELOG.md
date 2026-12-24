@@ -12,6 +12,11 @@ Guide:
 - version 2.x.x below PHP 7.4.26 supported
 - Date format: YYYY-MM-DD
 
+## [unreleased] 2026-12-24
+
+The public catalog interface (OPAC) is sanitized from the project. Please refer to the Burauenbiblio OPAC Repository (coming soon).
+**Responsible disclosure of an User/Admin Authorization Vulnerability Report** by Security Researcher Bruno Coelho Moraes (More details soon..)
+
 ## [v5.0.8] 2026-12-22
 
 **Note:** The public catalog interface (OPAC) is being separated into an independent project.
