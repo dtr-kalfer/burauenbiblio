@@ -51,11 +51,11 @@ The institutional deployment currently manages thousands of bibliographic record
 
 **Note:** The public catalog interface (OPAC) is being separated into an independent project.
 
-A dedicated repository, **BurauenBiblio OPAC**, is planned and will include public catalog searching.
+A dedicated repository, **BurauenBiblio OPAC**, will provide the public catalog searching feature.
 
-- [Burauenbiblio OPAC](https://drjaypcabrera.burauen.cc)
+- [Burauenbiblio OPAC] (https://github.com/dtr-kalfer/burauenbiblio-opac)
 
-*Coming soon.*
+- [Burauenbiblio OPAC Live Demo](https://drjaypcabrera.burauen.cc)
 
 ---
 
