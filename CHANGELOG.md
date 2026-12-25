@@ -12,7 +12,7 @@ Guide:
 - version 2.x.x below PHP 7.4.26 supported
 - Date format: YYYY-MM-DD
 
-## [unreleased] 2026-12-24
+## [unreleased] YYYY-MM-DD
 
 ### OPAC Visibility Flag — Legacy Behavior
 
