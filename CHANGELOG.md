@@ -39,8 +39,6 @@ The original `biblio.opac_flg` implementation was found to be unreliable. The ca
 - `catalogServer.php` `updateBiblio`: `'opac_flg' => (($_POST['opacFlg'] ?? 'N') === 'Y') ? 'Y' : 'N'`.
 - `importServer.php`: defaults to `'Y'`.
 
-**⚠️ Standalone OPAC reader was inverted** — `new_opac/opac.php` filtered `opac_flg = 'N'`. Since `'Y'` is now the canonical "visible" value, I flipped all 5 filters to `= 'Y'` (the README already documented `'Y'`).
-
 **Migrations** (run via `admin/migration_process.php`)
 - `Fix_biblio_opac_flg_default_and_values` → `ALTER TABLE biblio MODIFY opac_flg CHAR(1) NOT NULL DEFAULT 'Y'`
 - `Make_legacy_biblios_visible_in_opac` → sets existing `NULL`/`''`/`'N'` rows back to `'Y'` so nothing disappears from the OPAC.
