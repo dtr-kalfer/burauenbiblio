@@ -12,7 +12,7 @@ return json_decode(<<<'JSON'
 {
     "providers": {
         "library_of_congress": {
-            "host_id": 21,
+            "host_id": 24,
             "name": "Library of Congress - SRU",
             "enabled": true,
             "protocol": "SRU",
@@ -162,7 +162,7 @@ return json_decode(<<<'JSON'
             }
         },
         "k10plus_union_catalogue": {
-            "host_id": 37,
+            "host_id": 25,
             "name": "K10plus Union Catalogue - SRU",
             "enabled": true,
             "protocol": "SRU",
