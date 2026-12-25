@@ -111,7 +111,7 @@ These tools support collection assessment, acquisition planning, and institution
 
 ### 5. Metadata Interoperability
 
-![BurauenBiblio Metadata Retrieval Setup](./readme_assets/online_metadata_retrieval.webp)
+![BurauenBiblio Metadata Retrieval Setup](./readme_assets/sru_provider_tested.webp)
 
 BurauenBiblio supports external bibliographic metadata retrieval through:
 
