@@ -53,7 +53,7 @@ The institutional deployment currently manages thousands of bibliographic record
 
 A dedicated repository, **BurauenBiblio OPAC**, will provide the public catalog searching feature.
 
-- [Burauenbiblio OPAC] (https://github.com/dtr-kalfer/burauenbiblio-opac)
+- [Burauenbiblio OPAC](https://github.com/dtr-kalfer/burauenbiblio-opac)
 
 - [Burauenbiblio OPAC Live Demo](https://drjaypcabrera.burauen.cc)
 
