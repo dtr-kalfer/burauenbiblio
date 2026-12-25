@@ -128,6 +128,8 @@ var ie = {
     //console.log('setting pull-downs: media='+hdr.material_cd+'; coll='+hdr.collection_cd);
         $('#itemMediaTypes').val(hdr.material_cd);
         $('#itemEditColls').val(hdr.collection_cd);
+    // checkbox: set checked state (not .val(), which only changes the value attr)
+    $('#opacFlg').prop('checked', hdr.opac_flg === 'Y');
 
     $('#itemEditorDiv fieldset legend').html('<?php echo T("Edit Item Properties"); ?>');
     $('#itemEditorDiv td.filterable').hide();

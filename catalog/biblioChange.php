@@ -244,11 +244,20 @@ function postBiblioChange($nav) {
   }
 
   $biblio['last_change_userid'] = isset($_POST["userid"]) ? $_POST["userid"] : '';
-  // OPAC toggle removed: the in-app OPAC was deleted, and the standalone
-  // new_opac/ reader treats opac_flg = 'N' as "visible".  Pin the value so
-  // records stay visible there (previously the checkbox posted "opacFlg"
-  // while this line read "opac_flg", so it always fell through to 'N'). --F.Tumulak
-  $biblio['opac_flg'] = 'N';
+
+  // OPAC visibility flag ('Y' = show in OPAC, 'N' = private).
+  // The item editor posts opacFlg (hidden sentinel 'N' + checkbox 'Y', so an
+  // unchecked box still submits 'N'); the CSV importer posts opac_flg as
+  // true/false/'Y'/'N'.  Accept both spellings.  New records default to 'Y';
+  // for an edit where nothing was posted, keep whatever is already stored.
+  if (isset($_POST['opacFlg'])) {
+    $biblio['opac_flg'] = ($_POST['opacFlg'] === 'Y') ? 'Y' : 'N';
+  } elseif (isset($_POST['opac_flg'])) {
+    $v = $_POST['opac_flg'];
+    $biblio['opac_flg'] = ($v === true || $v === 'true' || $v === 'Y' || $v === 'y' || $v === 1 || $v === '1') ? 'Y' : 'N';
+  } elseif (empty($biblio['opac_flg'])) {
+    $biblio['opac_flg'] = 'Y';
+  }
 
   ##  Insert/Update bibliography ##
   if ($nav == "newconfirm") {

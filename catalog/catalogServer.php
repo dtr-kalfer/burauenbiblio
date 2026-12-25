@@ -411,14 +411,13 @@ switch ($mode) {
     $bib = new Biblio($bibid);
 
     // Overwrite header
-    // opac_flg is pinned to 'N' — the OPAC toggle was removed (the in-app
-    // OPAC is gone, and the standalone new_opac/ reader treats 'N' as
-    // "visible").  setHdr() still expects the key. --F.Tumulak
+    // opac_flg comes from the "Show in OPAC" checkbox (hidden sentinel 'N' +
+    // checkbox 'Y' in itemEditorForm.php, so an unchecked box still posts 'N').
     $hdr = [
       'bibid'         => $bibid,
       'material_cd'   => $_POST['materialCd'] ?? '',
       'collection_cd' => $_POST['collectionCd'] ?? '',
-      'opac_flg'      => 'N',
+      'opac_flg'      => (($_POST['opacFlg'] ?? 'N') === 'Y') ? 'Y' : 'N',
     ];
     $msg = $bib->setHdr($hdr);
     if ($msg !== null) {

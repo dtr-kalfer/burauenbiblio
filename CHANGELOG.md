@@ -14,6 +14,37 @@ Guide:
 
 ## [unreleased] 2026-12-24
 
+### OPAC Visibility Flag — Legacy Behavior
+
+The original `biblio.opac_flg` implementation was found to be unreliable. The cataloging interface appeared to provide a visibility toggle,  ut database inspection showed that all existing bibliographic records had `opac_flg = 'N'`, regardless of the intended setting.
+
+### Root cause of the unreliability (3 stacked bugs)
+
+| # | Bug | Effect |
+|---|---|---|
+| 1 | **Field-name mismatch** — the form posted `opacFlg`, but `biblioChange.php` read `$_POST["opac_flg"]` | `isset()` always false → every record saved as `'N'` |
+| 2 | **Wrong jQuery API** — `$('#opacFlg').val(hdr.opac_flg)` sets the *value attribute*, not the checked state | the edit form never showed the stored value |
+| 3 | **Column default was `''`** (`CHAR(1) NOT NULL DEFAULT ''`) | new rows had neither `'Y'` nor `'N'` |
+
+**UI restored** (`catalog/itemEditorForm.php`)
+- "Show in OPAC" row is back, `rowspan` restored to 3.
+- Uses a hidden sentinel `<input type="hidden" name="opacFlg" value="N">` **before** the checkbox, so an unchecked box still submits `'N'` (PHP keeps the last value). Checked by default.
+
+**JS** — `itemEditorJs.php` now uses `prop('checked', hdr.opac_flg === 'Y')`; `newItemJs.php` checks it by default for new items.
+
+**Importers** — `importMarcForms.php` / `importCsvForms.php` select + CSV `showO` heading row restored; `importMarcJs.php` and `importCsvJs.php` restored (`getOpacFlg`, `opac?`/`showO` mapping).
+
+**Server-side**
+- `biblioChange.php`: accepts `opacFlg` **or** `opac_flg` (CSV posts `true`/`false`), keeps the stored value on edit if nothing posted, defaults to `'Y'` for new records.
+- `catalogServer.php` `updateBiblio`: `'opac_flg' => (($_POST['opacFlg'] ?? 'N') === 'Y') ? 'Y' : 'N'`.
+- `importServer.php`: defaults to `'Y'`.
+
+**⚠️ Standalone OPAC reader was inverted** — `new_opac/opac.php` filtered `opac_flg = 'N'`. Since `'Y'` is now the canonical "visible" value, I flipped all 5 filters to `= 'Y'` (the README already documented `'Y'`).
+
+**Migrations** (run via `admin/migration_process.php`)
+- `Fix_biblio_opac_flg_default_and_values` → `ALTER TABLE biblio MODIFY opac_flg CHAR(1) NOT NULL DEFAULT 'Y'`
+- `Make_legacy_biblios_visible_in_opac` → sets existing `NULL`/`''`/`'N'` rows back to `'Y'` so nothing disappears from the OPAC.
+
 The public catalog interface (OPAC) is sanitized from the project. Please refer to the Burauenbiblio OPAC Repository (coming soon).
 **Responsible disclosure of an User/Admin Authorization Vulnerability Report** by Security Researcher Bruno Coelho Moraes (More details soon..)
 

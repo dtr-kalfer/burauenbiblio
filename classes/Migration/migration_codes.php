@@ -303,4 +303,12 @@ return [
         "name" => "Add_timezone_setting",
         "sql"  => "INSERT IGNORE INTO `settings` (`name`, `position`, `title`, `type`, `width`, `type_data`, `validator`, `value`, `menu`) VALUES ('timezone', 10, 'Timezone', 'select', NULL, 'timezones', NULL, 'Asia/Manila', 'admin')"
     ],
+    [
+        "name" => "Fix_biblio_opac_flg_default_and_values",
+        "sql"  => "ALTER TABLE `biblio` MODIFY `opac_flg` CHAR(1) NOT NULL DEFAULT 'Y'"
+    ],
+    [
+        "name" => "Make_legacy_biblios_visible_in_opac",
+        "sql"  => "UPDATE `biblio` SET `opac_flg` = 'Y' WHERE `opac_flg` IS NULL OR `opac_flg` = '' OR `opac_flg` = 'N'"
+    ],
 ];

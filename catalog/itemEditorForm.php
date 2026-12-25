@@ -17,12 +17,17 @@
     <tr>
       <td><label for="itemMediaTypes"><?php echo T("Media Type"); ?>:</label></td>
       <td><select id="itemMediaTypes" name="materialCd">to be filled by server</select></td>
-      <td rowspan="2" class="online filterable"><div id="onlineMsg"></div><span class="reqd">*</span></td>
+      <td rowspan="3" class="online filterable"><div id="onlineMsg"></div><span class="reqd">*</span></td>
     </tr>
     <tr>
       <td><label for="itemEditColls"><?php echo T("Collection"); ?>:</label></td>
       <td><select id="itemEditColls" name="collectionCd">to be filled by server</select></td>
       <td><input id="editBibid" name="bibid" type="hidden" value="" /><span class="reqd">*</span></td>
+    </tr>
+    <tr>
+      <td><label for="opacFlg"><?php echo T("Show in OPAC"); ?>:</label></td>
+      <td><input type="hidden" name="opacFlg" value="N" /><?php echo inputfield('checkbox','opacFlg','Y',NULL,'Y'); ?></td>
+      <td><input type="hidden" value="" /></td>
     </tr>
     <tr>
       <td colspan="1"><b><?php echo T("MARC Fields"); ?></b></td>

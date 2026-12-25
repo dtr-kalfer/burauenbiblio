@@ -83,6 +83,16 @@ Line #3 Media 'book' invalid, using default: 'undefined'
         </tr>
 
         <tr>
+          <td colspan="3"><label for="opacFlg"><?php echo T("biblioFieldsOpacFlg"); ?>:</label></td>
+          <td colspan="2">
+            <select name="opacFlg" id="opacFlg">
+              <option value="Y" SELECTED><?php echo T("AnswerYes"); ?></option>
+              <option value="N"><?php echo T("AnswerNo"); ?></option>
+            </select>
+          </td>
+        </tr>
+
+        <tr>
           <td colspan="3">
             <label for="autoFlg"><?php echo T("Auto Barcode"); ?>
               is <?php echo ($_SESSION['item_autoBarcode_flg'] == 'Y'?T("ON"):T("OFF")); ?>.
@@ -166,6 +176,11 @@ Line #3 Media 'book' invalid, using default: 'undefined'
       <tr>
         <td><pre>media</pre></td>
         <td><?php echo T("Media Type") ?></td>
+        <td><?php echo T("CSVoptionalDefault") ?></td>
+      </tr>
+      <tr>
+        <td><pre>showO</pre></td>
+        <td><?php echo T("Show in OPAC"); ?></td>
         <td><?php echo T("CSVoptionalDefault") ?></td>
       </tr>
     </table>

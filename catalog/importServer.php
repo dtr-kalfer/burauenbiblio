@@ -115,9 +115,9 @@ switch ($_POST['mode']){
       $nimp = 0;
       $nerrs = 0;
 
-      // OPAC toggle removed: the in-app OPAC is gone and the standalone
-      // new_opac/ reader treats opac_flg = 'N' as "visible".  Pin it. --F.Tumulak
-      $opac_flg = 'N';
+      // OPAC visibility for imported records: 'Y' = show in OPAC, 'N' = private.
+      // Defaults to 'Y' when the form did not send a value.
+      $opac_flg = (!isset($_POST['opacFlg']) || $_POST['opacFlg'] === 'Y') ? 'Y' : 'N';
       $material_cd = isset($_POST['materialCd']) ? $_POST['materialCd'] : '';
       $collection_cd = isset($_POST['collectionCd']) ? $_POST['collectionCd'] : '';
 

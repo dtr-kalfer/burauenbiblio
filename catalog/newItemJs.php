@@ -654,6 +654,8 @@ var ni = {
       $('#marcBody').html(response);
       $('#selectionDiv td.filterable').hide();
       obib.reStripe2('biblioFldTbl','odd');
+      // new items default to visible in the OPAC
+      $('#opacFlg').prop('checked', true);
 
       ni.doShowOne(ni.crntData,mediaType);
     });

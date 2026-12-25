@@ -97,6 +97,9 @@ var csvi = {
   getDfltMedia: function () {
     return $('#materialCd').val();
   },
+  getOpacFlg: function () {
+    return $('#opacFlg').val();
+  },
   getShowAllFlg: function () {
     return ($('#showAll').val() == 'Y'?true:false);
   },
@@ -181,6 +184,10 @@ TODO        // Check for uniqueness with existing barcodes and new entries read.
           break;
         case "media":
           txt += <?php echo "'<td>".T("Media Type")."</td></tr>'"; ?>;
+          break;
+        case "opac?":
+        case "showO":
+          txt += <?php echo "'<td>".T("opacFlag")."</td></tr>'"; ?>;
           break;
         default:
           var pattern = /^[0-9][0-9]*\$[a-z]$/;
@@ -299,6 +306,21 @@ TODO        // Check for uniqueness with existing barcodes and new entries read.
             }
             rec['material_cd'] = thisOne;
             if (showAll) csvRcrds.append("  <tr><td>"+<?php echo "'".T("Media Type")."'"; ?>+"</td><td>&nbsp;</td><td>"+csvi.mediaTypes[thisOne]+"</td></tr>\n");
+            break;
+          case "opac?":
+          case "showO":
+            var patternYes = /^[yYtT]/;
+            var patternNo = /^[nNfF]/;
+
+            if (patternYes.test(entry)) {
+              rec["opac_flg"] = true;
+            } else if (patternNo.test(entry)) {
+              rec["opac_flg"] = false;
+            } else {
+              rec["opac_flg"] = csvi.getOpacFlg();
+            }
+            if (showAll) csvRcrds.append("  <tr><td>"+<?php echo "'".T("Show in OPAC")."'"; ?>+"</td><td>&nbsp;</td>" +
+                            "<td>"+(rec["opac_flg"] == true?"true":"false")+"</td><tr>\n");
             break;
           default:
             var pattern = /^[0-9][0-9]*\$[a-z]$/;
